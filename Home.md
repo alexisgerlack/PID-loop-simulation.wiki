@@ -14,8 +14,6 @@ We are working with cruise control, which regulates speed, so we focus on $v(t)$
 
 ![car diagram](images/car_diagram.png)
 
-*The car on a slope at angle $\theta$, with engine force $u(t)$, drag and gravity $mg$. Note that this diagram does not exactly match our model: it shows drag as linear in speed ($c_d v$), while our model uses drag proportional to $v^2$, and it leaves out rolling resistance.*
-
 Newton's second law gives the foundation for our ODE. Following the cruise control model in Åström and Murray [1], the forces on the car are the engine force and three resisting forces: aerodynamic drag, rolling resistance and gravity on a slope:
 
 $$m\frac{dv}{dt} = F - F_{drag} - F_{roll} - F_{grade}$$
