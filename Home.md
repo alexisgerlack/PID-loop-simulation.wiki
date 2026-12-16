@@ -4,7 +4,9 @@
 
 ## Introduction
 
-TODO
+Cruise control has a simple job: hold a car at the speed the driver sets, even when the road tilts. To do that, it compares the car's actual speed to the set speed and adjusts the throttle to close the gap. A common way to decide how much to adjust is a PID controller, which combines three terms: proportional (the error now), integral (the error built up over time) and derivative (how fast the error is changing).
+
+In this project, we model a car under cruise control with Newton's second law and a first-order engine lag, then linearize the model around 25 m/s to get a second-order ODE. We solve it analytically, compare the result with a numerical solution of the full nonlinear model, and explain what each term means physically. We then add the PID controller and look at how each gain changes the car's response. You can follow along in the simulation and test your understanding with the course assignment at the end.
 &nbsp;
 
 ## Derivation
@@ -232,7 +234,9 @@ $$(m + F_{max}K_d)\,\delta\ddot v + (b + F_{max}K_p)\,\delta\dot v + F_{max}K_i\
 Each gain changes one coefficient. $K_p$ adds damping, $K_i$ acts like a spring pulling the speed to $v_{set}$, and $K_d$ adds to the mass term. At steady state the derivatives are zero, so $\delta v = \delta v_{set}$: with I, the car reaches its exact set speed.
 
 ## Conclusion
-TODO
+Feedback changes that behavior. Proportional control speeds up the response but leaves a steady-state error. Adding integral action removes that error, both for a new target speed and on a hill, at the cost of possible overshoot. Derivative action acts on how fast the error is changing and adds to the effective mass of the system.
+
+Our model leaves out effects such as suspension and tire slip, and the simplified closed-loop equation also ignores engine lag. A natural next step would be to include that lag, which makes the closed-loop system third order when integral control is on, and to see how it limits the gains you can use.
 &nbsp;
 
 ## References
