@@ -135,9 +135,9 @@ In $m\tau\,\delta\ddot v + (m + b\tau)\,\delta\dot v + b\,\delta v = F_{max}\,\d
 Oscillation needs something that acts like a spring, a force that pushes back based on position, so energy can move back and forth. The car does not have that. Drag resists speed so it acts like a damper, and the engine lag only delays the force. That's why the characteristic equation factors into $(\tau s + 1)(m s + b)$, with two real roots [2]. The car is just two first-order processes in a row: the engine responds (0.25 s), then the speed follows (57 s). Its damping ratio, $\zeta = 7.59$, is far above 1.
 
 ### What the controller changes
-Adding the PID controller (see Problem 5) changes the coefficients of the equation:
+Adding the PID controller (see Problem 5) changes the coefficients of the equation. To keep it second order, we treat the engine as instant (τ = 0), which is reasonable because its 0.25 s response is much faster than the car's 57 s drag time constant:
 
-$$(m + F_{max}K_d)\,\delta\ddot v + (b + F_{max}K_p)\,\delta\dot v + F_{max}K_i\,\delta v = F_{max}K_i\,\delta v_{set}$$
+$$(m + F_{max}K_d)\,\delta\ddot{v} + (b + F_{max}K_p)\,\delta\dot{v} + F_{max}K_i\,\delta v = F_{max}K_i\,\delta v_{set}$$
 
 - $K_p$ adds to the damping, so the car responds faster.
 - $K_i$ adds a spring pulling the speed to exactly $v_{set}$. That's what removes the offset on hills (Figure 3), and it's also what makes oscillation possible: too much $K_i$ makes the speed overshoot and bounce.
